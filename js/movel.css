@@ -1,0 +1,67 @@
+/* so na versao web: ecras tateis. O palco tem 1920x816 e num telemovel aparece a cerca de 40 %, por isso tudo o que se le ou se toca cresce. */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;width:100%;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
+#titulo img{display:block;width:760px;height:auto;margin:0 auto;filter:drop-shadow(0 4px 24px #000)}
+#ui.espera:after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;border:8px solid rgba(255,214,140,.25);border-top-color:#ffcf6b;animation:roda 1s linear infinite}
+@keyframes roda{to{transform:rotate(360deg)}}
+
+.peq #nome{font-size:50px}
+.peq #conta{font-size:34px}
+.peq #topo{left:28px;right:28px;top:20px}
+.peq #nav{left:24px;bottom:22px;gap:8px}
+.peq #nav button{width:86px;height:86px;font-size:40px}
+.peq #painel{right:24px;bottom:22px;gap:12px;max-width:1000px;flex-wrap:wrap;justify-content:flex-end}
+.peq #painel button,.peq #saltar,.peq .bt{font-size:33px;padding:0 28px;min-height:86px;border-radius:18px}
+.peq #saltar{right:28px;top:22px;font-size:38px;padding:0 44px}
+.peq #dica{font-size:35px;bottom:calc(var(--painel,86px) + 44px);padding:0 60px}
+.peq #dica:before{width:1700px;margin-left:-850px;height:120px}
+.peq #fala{max-width:660px;font-size:35px;padding:20px 28px}
+.peq #cartao{width:760px;transform:translateX(-840px);top:100px}
+.peq #cartao.v{transform:none}
+.peq #cartao b{font-size:43px}
+.peq #cartao p{font-size:32px;line-height:1.32}
+.peq #hud{width:1500px;margin-left:-750px;top:16px}
+.peq #hudt{font-size:37px;line-height:1.2}
+.peq #hudb{height:16px;border-radius:8px;margin:10px 380px}
+.peq #hudp{font-size:52px;line-height:1.1}
+.peq .jogo #conta{visibility:hidden}
+/* nestes dois jogos o texto de cima taparia os alvos */
+.peq .jogo[data-cena=eletrico] #hud{top:auto;bottom:34px}
+.peq .jogo[data-cena=janela] #hud{left:36px;margin:0;top:150px;width:520px}
+
+.peq #titulo{margin-bottom:34px}
+.peq #escolha button{width:660px;padding:34px 34px 32px;grid-template-columns:90px 1fr}
+.peq #escolha .ic{font-size:60px}
+.peq #escolha b{font-size:52px}
+.peq #escolha small{font-size:31px}
+.peq #rodape{margin-top:34px;gap:18px}
+.peq #rodape button{font-size:31px;padding:0 34px;min-height:84px;border-radius:18px}
+.sem-ecra #bcheia{display:none}
+
+.peq #postal{width:720px;top:14px;padding:20px 26px}
+.peq #postal h3{font-size:42px;margin-bottom:6px}
+.peq #postal label{font-size:29px;margin:8px 0 4px}
+.peq #postal input,.peq #postal textarea{font-size:31px;padding:10px 16px}
+.peq #postal textarea{height:176px}
+.peq #postal .fundos{gap:9px}
+.peq #postal .fundos button{width:124px;height:66px;border-width:4px}
+.peq #postal .ac{margin-top:16px}
+body:has(#postal[style*="block"]) :is(#topo,#nav){visibility:hidden}
+.peq #cpostal{right:752px!important;top:26px!important;width:1100px!important;height:687px!important}
+
+@media (pointer:coarse){#fecha{opacity:.85;right:auto;left:50%;top:10px;transform:translateX(-50%);font-size:17px;padding:9px 18px}#fecha:hover{transform:translateX(-50%)}}
+.girado #cinema{inset:auto;left:50%;top:50%;width:var(--lw);height:var(--lh);transform:translate(-50%,-50%) rotate(90deg)}
+
+/* telemovel ao alto: menu proprio e pedido para virar */
+#retrato{position:fixed;inset:0;z-index:12;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:24px 24px max(34px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(rgba(5,6,12,.55),rgba(5,6,12,0) 30%,rgba(5,6,12,.25) 48%,rgba(5,6,12,.94) 78%),url(../img/retrato.jpg) center/cover #05060a}
+#retrato.v{display:flex}
+#retrato .t{position:absolute;top:max(44px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(78vw,340px);height:auto;filter:drop-shadow(0 2px 14px #000)}
+#retrato button{width:100%;max-width:380px;min-height:58px;font-size:20px;border-radius:14px;background:rgba(9,12,26,.78);border:1px solid rgba(255,214,140,.5)}
+#retrato button.ouro{background:linear-gradient(#e9b04c,#b9761d);color:#1c1003;font-weight:600;border-color:#ffe2a4}
+#retrato button.liga{min-height:44px;font-size:16px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:#ffe3b0}
+#retrato p{font-size:22px;line-height:1.35;max-width:340px;text-shadow:0 1px 6px #000}
+#retrato .vira,#retrato.pede .menu{display:none}
+#retrato .menu,#retrato.pede .vira{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#retrato .tel{width:44px;height:78px;border:4px solid #ffcf6b;border-radius:10px;margin:0 0 18px;animation:vira 2.6s ease-in-out infinite}
+@keyframes vira{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#retrato .tel{animation:none;transform:rotate(-90deg)}}

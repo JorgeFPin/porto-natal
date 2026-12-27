@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<title>Porto · um postal de Natal</title>
+<meta name="description" content="Um postal de Natal do Porto: nove cenas para explorar, com minijogos e segredos, e o mini-filme.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Porto, um postal de Natal">
+<meta property="og:description" content="Nove cenas do Porto para explorar, com minijogos e segredos. E o mini-filme, com música.">
+<meta property="og:image" content="https://jorgefpin.github.io/porto-natal/img/partilha.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jorgefpin.github.io/porto-natal/">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="js/estilo.css">
+<link rel="stylesheet" href="js/movel.css">
+</head>
+<body>
+<div id="palco" aria-label="Postal animado do Porto">
+  <canvas id="gl" width="1920" height="816"></canvas>
+  <canvas id="tela" width="1920" height="816"></canvas>
+  <canvas id="luz" width="1920" height="816"></canvas>
+  <video id="troco" playsinline preload="auto" muted></video>
+  <div id="ui">
+    <div id="topo"><div id="nome"></div><div id="conta" title="Estrelas ganhas e segredos encontrados"></div></div>
+    <div id="painel"></div>
+    <div id="hud"><div id="hudt"></div><div id="hudb"><i></i></div><div id="hudp"></div></div>
+    <div id="dica"></div>
+    <div id="rotulo"></div>
+    <div id="fala"></div>
+    <div id="cartao"><b></b><p></p></div>
+    <nav id="nav" aria-label="Cenas"></nav>
+    <button id="saltar">Saltar ▸</button>
+  </div>
+  <div id="menu">
+    <div id="titulo"><img src="img/titulo.webp" width="1400" height="526" alt="Porto, um postal de Natal"></div>
+    <div id="escolha">
+      <button id="bfilme"><span class="ic">▶</span><b>Filme</b><small>O mini-filme completo, 1 min 38 s com música</small></button>
+      <button id="bjogo"><span class="ic">✦</span><b>Versão Interativa</b><small>9 cenas para explorar, minijogos e segredos</small></button>
+    </div>
+    <div id="rodape"><button id="bcheia">Ecrã inteiro</button><button id="bsom">Som: ligado</button><button id="blimpa">Recomeçar do zero</button></div>
+  </div>
+  <div id="postal"></div>
+  <div id="escuro"></div>
+</div>
+<div id="cinema"><video id="filme" playsinline preload="metadata"></video><button id="fecha">✕ Menu</button></div>
+<div id="retrato">
+  <img class="t" src="img/titulo.webp" width="1400" height="526" alt="Porto, um postal de Natal">
+  <div class="menu"><button class="ouro" id="rjogo">Versão interativa</button><button id="rfilme">Ver o filme</button></div>
+  <div class="vira"><div class="tel" aria-hidden="true"></div><p>Vira o telemóvel de lado</p><button class="liga" id="rpreso">O ecrã não roda? Toca aqui</button><button class="liga" id="rmenu">Voltar ao menu</button></div>
+</div>
+<div id="carga"><p>A acender as luzes…</p><i><b></b></i></div>
+<script>window.WEB = 1;</script>
+<script src="js/motor.js"></script>
+<script src="js/cenas.js"></script>
+<script src="js/movel.js"></script>
+<script src="js/arranque.js"></script>
+</body>
+</html>
