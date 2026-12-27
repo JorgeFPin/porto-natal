@@ -277,7 +277,7 @@ function avanca() { idx >= Lista.length - 1 ? abreMenu() : vaiPara(idx + 1, true
 function abreMenu() { ++vez; if (Jogo) fimJogo(false, true); if (Cena.sair) Cena.sair(); ativo = false; idx = -1; limpaUI(); painel([]); $('#postal').style.display = 'none'; $('#troco').pause(); $('#troco').style.opacity = 0; $('#escuro').style.opacity = 0; $('#ui').style.opacity = 0; const m = $('#menu'); m.style.display = 'flex'; requestAnimationFrame(() => m.style.opacity = 1); fundoMenu(); Som.musica(true); Som.ambiente('vento'); }
 function fundoMenu() { const c = Lista[0]; preparaCamada(c.id).then(() => { if (idx === -1) { entra(Object.assign({}, c, { entrar: null, dica: '', objetos: [], jogo: null, clicar: null, sair: null, quadro: null })); ativo = false; painel([]); limpaUI(); } }); }
 function fechaMenu() { const m = $('#menu'); m.style.opacity = 0; $('#ui').style.opacity = 1; setTimeout(() => m.style.display = 'none', 600); }
-function abreFilme() { Som.abre(); Som.musica(false); Som.ambiente(''); const f = $('#filme'); $('#cinema').style.display = 'block'; f.src = 'video/filme.mp4'; f.controls = true; f.muted = G.mudo; f.currentTime = 0; f.play().catch(() => { }); f.onended = fechaFilme; }
+function abreFilme() { Som.abre(); Som.musica(false); Som.ambiente(''); const f = $('#filme'); $('#cinema').style.display = 'block'; f.src = window.FILME || 'video/filme.mp4'; f.controls = true; f.muted = G.mudo; f.currentTime = 0; f.play().catch(() => { }); f.onended = fechaFilme; }
 function fechaFilme() { $('#filme').pause(); $('#cinema').style.display = 'none'; Som.musica(true); Som.ambiente('vento'); }
 
 /* ------------------------------------------------------------ ciclo */

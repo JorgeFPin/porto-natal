@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<base href="../../filme/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porto, um postal de Natal: o filme</title>
+<meta name="description" content="Mini-filme de Natal do Porto, com música. 1 minuto e 38 segundos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Porto, um postal de Natal">
+<meta property="og:description" content="Mini-filme de Natal do Porto, com música. 1 min 38 s.">
+<meta property="og:image" content="https://jorgefpin.github.io/porto-natal/img/partilha_filme.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jorgefpin.github.io/porto-natal/zico/filme/">
+<link rel="icon" href="../img/icone.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#05060a;color:#f6ead2;font-family:"Segoe UI",system-ui,sans-serif}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4svh,40px);padding:24px;text-align:center;background:linear-gradient(rgba(5,6,12,.5),rgba(5,6,12,.28) 45%,rgba(5,6,12,.8)),url(../img/filme_largo.jpg) center/cover}
+h1{width:min(72vw,560px,90svh)}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 18px #000)}
+button{font:inherit;cursor:pointer}
+#ver{display:flex;align-items:center;gap:16px;min-height:64px;padding:0 34px 0 28px;font-size:22px;font-weight:600;color:#1c1003;background:linear-gradient(#e9b04c,#b9761d);border:1px solid #ffe2a4;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+#ver:hover{background:linear-gradient(#ffcb6b,#cf8a2a)}
+#ver:focus-visible{outline:3px solid #fff1cf;outline-offset:4px}
+#ver svg{width:22px;height:26px;flex:none}
+p{font-size:17px;line-height:1.45;max-width:30em;text-shadow:0 1px 6px #000,0 0 2px #000}
+#sala{position:fixed;inset:0;background:#000;display:none}
+#sala.v{display:block}
+video{display:block;width:100%;height:100%;object-fit:contain}
+@media (orientation:portrait){main{justify-content:space-between;padding:max(44px,env(safe-area-inset-top)) 24px max(40px,env(safe-area-inset-bottom));background:linear-gradient(rgba(5,6,12,.6),rgba(5,6,12,0) 32%,rgba(5,6,12,.2) 55%,rgba(5,6,12,.92) 86%),url(../img/filme_alto.jpg) center/cover}footer{display:flex;flex-direction:column;align-items:center;gap:16px}}
+@media (orientation:landscape){.vira{display:none}footer{display:flex;flex-direction:column;align-items:center;gap:16px}}
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="../img/titulo.webp" width="1400" height="526" alt="Porto, um postal de Natal"></h1>
+  <footer>
+    <button id="ver"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M2 1.5 21 13 2 24.5z" fill="currentColor"/></svg><span>Ver o filme</span></button>
+    <p id="nota">1 min 38 s, com música.</p>
+  </footer>
+</main>
+<div id="sala"><video id="v" src="../video/filme_zico.mp4" controls preload="metadata"></video></div>
+<script>
+{
+  const v = document.getElementById('v'), sala = document.getElementById('sala'), ver = document.getElementById('ver'), nota = document.getElementById('nota');
+  const toque = matchMedia('(pointer:coarse)').matches;
+  if (toque) nota.insertAdjacentHTML('beforeend', '<span class="vira"> Vira o telemóvel de lado para ver maior.</span>');
+  const sai = () => { v.pause(); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); sala.classList.remove('v'); ver.querySelector('span').textContent = 'Ver outra vez'; };
+  ver.onclick = async () => {
+    sala.classList.add('v'); if (v.ended) v.currentTime = 0;
+    v.play().catch(() => { });                                              // no iPhone abre logo no leitor do sistema
+    if (toque && sala.requestFullscreen) try { await sala.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch (e) { }
+  };
+  v.addEventListener('ended', sai);
+  v.addEventListener('webkitendfullscreen', () => { v.pause(); sala.classList.remove('v'); });
+  document.addEventListener('fullscreenchange', () => { if (toque && !document.fullscreenElement) { v.pause(); sala.classList.remove('v'); } });
+  v.addEventListener('error', () => { sala.classList.remove('v'); nota.textContent = 'Não consegui abrir o filme. Vê a ligação à Internet e recarrega a página.'; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sala.classList.contains('v') && !document.fullscreenElement) sai(); });
+}
+</script>
+</body>
+</html>
